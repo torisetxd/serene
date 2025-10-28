@@ -1,9 +1,0 @@
-/limine
-/ovmf
-*.iso
-*.hdd
-*.cpio
-.vscode/
-*.log
-
-initrd/
