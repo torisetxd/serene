@@ -25,6 +25,14 @@ static volatile struct limine_framebuffer_request framebuffer_request = {
     .id = LIMINE_FRAMEBUFFER_REQUEST,
     .revision = 0
 };
+
+__attribute__((used, section(".limine_requests")))
+static volatile struct limine_internal_module initrd_module = {
+    .string = "initrd",
+    .path = "initrd-aarch64.cpio",
+    .flags = LIMINE_INTERNAL_MODULE_REQUIRED
+};
+
 __attribute__((used, section(".limine_requests_end")))
 static volatile LIMINE_REQUESTS_END_MARKER;
 

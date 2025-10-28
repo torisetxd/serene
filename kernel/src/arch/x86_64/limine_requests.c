@@ -63,7 +63,7 @@ static volatile struct limine_executable_address_request address_request = {
 __attribute__((used, section(".limine_requests")))
 static volatile struct limine_internal_module initrd_module = {
     .string = "initrd",
-    .path = "initrd.cpio",
+    .path = "initrd-x86_64.cpio",
     .flags = LIMINE_INTERNAL_MODULE_REQUIRED
 };
 
