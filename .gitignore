@@ -1,0 +1,10 @@
+/limine
+/ovmf
+*.iso
+*.hdd
+qemu.log
+.vscode/
+qemu_err.log
+
+initrd/
+initrd
