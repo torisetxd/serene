@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2025 Water bottle
+
 #include "acpi.h"
 #include "clib/tiny_printf.h"
 #include "arch/limine_requests.h"
