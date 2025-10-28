@@ -79,6 +79,19 @@ void handle_decimal_numbers(char* dst, size_t maxlen, uint64_t value, bool is_si
     copy_string(dst, maxlen, &tmpstr[i], 0);
 }
 
+void handle_octal_numbers(char* dst, size_t maxlen, uint64_t value, int length, int intlength) {
+    char tmpstr[24];
+    int i = 23;
+
+    tmpstr[i] = 0;
+    do {
+        tmpstr[--i] = '0' + (value & 7);
+        value >>= 3;
+    } while (value != 0 && i > 0);
+
+    copy_string(dst, maxlen, &tmpstr[i], 0);
+}
+
 void handle_numbers(char* dst, size_t maxlen, char** __format, __builtin_va_list args, int length, int intlength) {
     const char* fmt = *__format;
 
@@ -101,6 +114,10 @@ void handle_numbers(char* dst, size_t maxlen, char** __format, __builtin_va_list
 
     if(*fmt == 'd') {
         handle_decimal_numbers(dst, maxlen, unsigned_value, true, length, intlength);
+    }
+
+    if(*fmt == 'o' || *fmt == 'O') {
+        handle_octal_numbers(dst, maxlen, unsigned_value, length, intlength);
     }
 
     if(*fmt == 'u') {
@@ -140,6 +157,10 @@ void handle_format(char* dst, size_t maxlen, char** __format, __builtin_va_list 
             *dst++ = c;
             break;
         }
+        case 'o':
+        case 'O':
+            handle_numbers(dst, maxlen, &fmt, args, length, intlength);
+            break;
         case 'u':
         case 'd':
         case 'x':
@@ -150,6 +171,7 @@ void handle_format(char* dst, size_t maxlen, char** __format, __builtin_va_list 
         case 'P':
             handle_numbers(dst, maxlen, &fmt, args, 16, 1);
             break;
+            
         default: break;
     }
 
