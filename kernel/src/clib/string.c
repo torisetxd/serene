@@ -2,6 +2,7 @@
 // Copyright (c) 2025 Water bottle
 
 #include "string.h"
+#include "serene_platform.h"
 
 // GCC and Clang reserve the right to generate calls to the following
 // 4 functions even if they are not directly called.
@@ -28,6 +29,24 @@ void* memset(void* s, int c, size_t n) {
     }
 
     return s;
+}
+
+int strncmp(const char *s1, const char *s2, size_t n) {
+    if (n == 0)
+        return 0;
+
+    while (n-- > 0) {
+        unsigned char c1 = (unsigned char)*s1++;
+        unsigned char c2 = (unsigned char)*s2++;
+
+        if (c1 != c2)
+            return (int)c1 - (int)c2;
+
+        if (c1 == '\0')
+            break;
+    }
+
+    return 0;
 }
 
 void* memmove(void* dest, const void* src, size_t n) {
@@ -64,4 +83,58 @@ int memcmp(const void* s1, const void* s2, size_t n) {
 int strcmp(const char* s1, const char* s2) {
     while (*s1 && (*s1 == *s2)) { s1++; s2++; }
     return (unsigned char)*s1 - (unsigned char)*s2;
+}
+
+
+size_t strlen(const char* s) {
+    const char* p = s;
+    while (*p) {
+        p++;
+    }
+    return (size_t)(p - s);
+}
+
+char* strncpy(char* dst, const char* src, size_t n) {
+    size_t i = 0;
+
+    for (; i < n && src[i] != '\0'; i++) {
+        dst[i] = src[i];
+    }
+    
+    for (; i < n; i++) {
+        dst[i] = '\0';
+    }
+
+    return dst;
+}
+
+char* strchr(const char* s, int c) {
+    unsigned char uc = (unsigned char)c;
+
+    for (;;) {
+        if ((unsigned char)*s == uc) {
+            return (char* )s;
+        }
+        if (*s == '\0') {
+            return NULL;
+        }
+        s++;
+    }
+}
+
+char* strdup(const char* s) {
+    size_t len = strlen(s);
+    size_t total = len + 1; 
+
+    void *mem = platform_allocate(total);
+    if (mem == NULL) {
+        return NULL;
+    }
+    
+    char* dst = (char*)mem;
+    for (size_t i = 0; i < total; i++) {
+        dst[i] = s[i];
+    }
+
+    return dst;
 }
