@@ -110,7 +110,7 @@ limine/bin/limine:
 		LIBS="$(HOST_LIBS)"
 
 initrd-$(ARCH).cpio:
-	find initrd_files/$(ARCH) | cpio -H newc -o > initrd-$(ARCH).cpio
+	cd initrd_files/$(ARCH) && find . | cpio -H newc -o > ../../initrd-$(ARCH).cpio
 
 kernel/.deps-obtained:
 	./kernel/get-deps
