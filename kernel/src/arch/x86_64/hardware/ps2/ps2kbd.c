@@ -33,55 +33,56 @@ void ps2kbd_init() {
         inb(DATA_PORT);
     }
 
-    // Disable both ports
-    outb(COMMAND_PORT, 0xAD); // Disable first PS/2 port
-    outb(COMMAND_PORT, 0xA7); // Disable second PS/2 port
+    // This code should work but doesn't
+    // // Disable both ports
+    // outb(COMMAND_PORT, 0xAD); // Disable first PS/2 port
+    // outb(COMMAND_PORT, 0xA7); // Disable second PS/2 port
     
-    // Flush output buffer
-    while(ps2kbd_data_available()) {
-        inb(DATA_PORT);
-    }
+    // // Flush output buffer
+    // while(ps2kbd_data_available()) {
+    //     inb(DATA_PORT);
+    // }
 
-    // Configure PS/2 controller
-    outb(COMMAND_PORT, 0x20); // Read configuration byte
-    ps2kbd_wait_read();
-    uint8_t config = inb(DATA_PORT);
-    config |= 0x01;  // Enable first PS/2 port interrupt
-    config &= ~0x20; // Enable first PS/2 port translation
-    outb(COMMAND_PORT, 0x60); // Write configuration byte
-    ps2kbd_wait_write();
-    outb(DATA_PORT, config);
+    // // Configure PS/2 controller
+    // outb(COMMAND_PORT, 0x20); // Read configuration byte
+    // ps2kbd_wait_read();
+    // uint8_t config = inb(DATA_PORT);
+    // config |= 0x01;  // Enable first PS/2 port interrupt
+    // config &= ~0x20; // Enable first PS/2 port translation
+    // outb(COMMAND_PORT, 0x60); // Write configuration byte
+    // ps2kbd_wait_write();
+    // outb(DATA_PORT, config);
     
-    // Re-enable first PS/2 port
-    outb(COMMAND_PORT, 0xAE);
+    // // Re-enable first PS/2 port
+    // outb(COMMAND_PORT, 0xAE);
     
-    // Initialize keyboard
-    ps2kbd_wait_write();
-    outb(DATA_PORT, 0xFF);  // Reset keyboard
-    ps2kbd_wait_read();
-    if(inb(DATA_PORT) != 0xFA) {
-        printf("[PS/2] Keyboard reset failed\n");
-        return;
-    }
+    // // Initialize keyboard
+    // ps2kbd_wait_write();
+    // outb(DATA_PORT, 0xFF);  // Reset keyboard
+    // ps2kbd_wait_read();
+    // if(inb(DATA_PORT) != 0xFA) {
+    //     printf("[PS/2] Keyboard reset failed\n");
+    //     return;
+    // }
     
-    // Disable scanning
-    ps2kbd_send_cmd(0xF5);
-    ps2kbd_wait_read();
-    inb(DATA_PORT); // Read ACK
+    // // Disable scanning
+    // ps2kbd_send_cmd(0xF5);
+    // ps2kbd_wait_read();
+    // inb(DATA_PORT); // Read ACK
     
-    // Set scancode set 2
-    ps2kbd_send_cmd(PS2_CMD_SET_SCANCODE_SET);
-    ps2kbd_wait_read();
-    inb(DATA_PORT); // Read ACK
+    // // Set scancode set 2
+    // ps2kbd_send_cmd(PS2_CMD_SET_SCANCODE_SET);
+    // ps2kbd_wait_read();
+    // inb(DATA_PORT); // Read ACK
     
-    ps2kbd_send_cmd(PS2_SCANCODE_SET_2);
-    ps2kbd_wait_read();
-    inb(DATA_PORT); // Read ACK
+    // ps2kbd_send_cmd(PS2_SCANCODE_SET_2);
+    // ps2kbd_wait_read();
+    // inb(DATA_PORT); // Read ACK
     
-    // Enable scanning
-    ps2kbd_send_cmd(PS2_CMD_ENABLE_SCANNING);
-    ps2kbd_wait_read();
-    inb(DATA_PORT); // Read ACK
+    // // Enable scanning
+    // ps2kbd_send_cmd(PS2_CMD_ENABLE_SCANNING);
+    // ps2kbd_wait_read();
+    // inb(DATA_PORT); // Read ACK
 }
 
 static bool shift_pressed = false;
