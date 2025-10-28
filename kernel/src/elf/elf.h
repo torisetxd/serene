@@ -45,3 +45,5 @@ typedef struct elf64_symbol_t {
 
 
 #define ELF_SYMBOL_TYPE_FUNCTION 2
+
+const char* resolve_symbol(uint64_t addr);

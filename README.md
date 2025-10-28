@@ -3,6 +3,8 @@
 Stupid little x86_64 uefi only kernel
 
 
+#### The git history of the project was lost :(
+
 ## Read me from the limine template (modified slightly)
 
 ### Dependencies
@@ -42,3 +44,4 @@ Running `make all-hdd` will compile the kernel and then generate a raw image sui
 Running `make run` will build the kernel and a bootable ISO (equivalent to make all) and then run it using `qemu` (if installed).
 
 Running `make run-hdd` will build the kernel and a raw HDD image (equivalent to make all-hdd) and then run it using `qemu` (if installed).
+
