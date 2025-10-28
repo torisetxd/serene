@@ -55,3 +55,13 @@ void platform_init() {
 void platform_pause() {
     __asm__ volatile ("yield");
 }
+
+void* platform_get_initramfs() {
+    struct limine_module_request* request = get_module_request();
+    for(size_t i = 0; i < request->response->module_count; i++) {
+        if(strcmp(request->response->modules[i], "boot/initrd-aarch64.cpio") == 0) {
+            return request->response->modules[i]->address;
+        }
+    }
+    return NULL;
+}

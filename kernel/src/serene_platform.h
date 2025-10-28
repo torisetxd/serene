@@ -19,6 +19,7 @@ void platform_init();
 uint32_t platform_get_current_core_id();
 
 void* platform_allocate(size_t size);
+void* platform_reallocate(void* ptr, size_t new_size);
 void platform_free(void* ptr);
 
 void* platform_allocate_physical(size_t size);
@@ -26,3 +27,5 @@ void platform_free_physical(void* ptr);
 
 void platform_kpanic(const char* message);
 void platform_pause();
+
+void* platform_get_initramfs();

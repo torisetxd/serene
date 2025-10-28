@@ -21,6 +21,7 @@
 #include "arch/x86_64/memory/mm.h"
 #include "hardware/apic/apic.h"
 #include "arch/x86_64/inline_asm.h"
+#include "clib/string.h"
 
 const char* platform_get_name() {
     return "x86_64";
@@ -101,8 +102,6 @@ void platform_init() {
     pci_init();
     should_sub_cores_spin = false;
 
-    printf("modules: %d\n", get_module_request()->module_count);
-
     ps2kbd_init();
 }
 
@@ -116,6 +115,10 @@ void platform_free_physical(void* ptr) {
 
 void* platform_allocate(size_t size) {
     return mm_allocate(size);
+}
+
+void* platform_reallocate(void* ptr, size_t new_size) {
+    return mm_reallocate(ptr, new_size);
 }
 
 void platform_free(void* ptr) {
@@ -143,4 +146,15 @@ __attribute__((noreturn)) void platform_kpanic(const char* message) {
 
 void platform_pause() {
     // __builtin_ia32_pause();
+}
+
+void* platform_get_initramfs() {
+    struct limine_module_response* response = get_module_response();
+    for(size_t i = 0; i < response->module_count; i++) {
+        printf("module: %s\n", response->modules[i]->path);
+        if(strcmp(response->modules[i]->path, "/boot/initrd-x86_64.cpio") == 0) {
+            return response->modules[i]->address;
+        }
+    }
+    return NULL;
 }

@@ -123,7 +123,7 @@ struct limine_executable_address_response* get_kernel_virtual_response() {
     return address_request.response;
 }
 
-struct limine_module_response* get_module_request() {
+struct limine_module_response* get_module_response() {
     return module_request.response;
 }
 
