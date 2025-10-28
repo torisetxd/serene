@@ -1,25 +1,22 @@
-# Serene
+# Serene 
 
-Stupid little x86_64 uefi only kernel
+A simple Rust-based x86_64 UEFI kernel
 
+#### The git history of the project was lost :( because now its rust 
 
-#### The git history of the project was lost :(
-
-## Read me from the limine template (modified slightly)
+## Adapted from the Limine template for Rust
 
 ### Dependencies
 
-Any `make` command depends on GNU make (`gmake`) and is expected to be run using it. This usually means using `make` on most GNU/Linux distros, or `gmake` on other non-GNU systems.
+Building this project requires Rust (via `rustup` and Cargo), GNU make (`gmake`), and a Clang/LLVM toolchain for cross-compilation. Use `make` on GNU/Linux or `gmake` on other systems.
 
-It is recommended to build this project using a standard UNIX-like system, using a Clang/LLVM toolchain capable of cross compilation.
+For ISO generation with `make all`, install `xorriso`. For HDD/USB images with `make all-hdd`, install `sgdisk` (from `gdisk` or `gptfdisk`) and `mtools`.
 
-Additionally, building an ISO with `make all` requires `xorriso`, and building a HDD/USB image with `make all-hdd` requires `sgdisk` (usually from `gdisk` or `gptfdisk` packages) and `mtools`.
+### Toolchain Selection
 
-### Toolchain selection
+Set the `TOOLCHAIN` variable to `llvm` for Clang/LLVM. Use `TOOLCHAIN_PREFIX` for custom prefixes, e.g., `x86_64-elf-`.
 
-The `TOOLCHAIN` and `TOOLCHAIN_PREFIX` `make` variables can be used to set the toolchain. `TOOLCHAIN` can be set to `llvm` to use Clang/LLVM.
-
-For example:
+Example:
 ```
 make TOOLCHAIN=llvm
 ```
@@ -28,20 +25,17 @@ or:
 make TOOLCHAIN_PREFIX=x86_64-elf-
 ```
 
-### Architectural targets
+### Architectural Targets
 
-##### Note: aarch64 is barely worked on and very behind
-The `ARCH` make variable determines the target architecture to build the kernel and image for.
+##### Note: aarch64 support is minimal and outdated
+The `ARCH` make variable sets the target architecture. Default is `x86_64`. Other options: `aarch64`.
 
-The default `ARCH` is `x86_64`. Other options include: `aarch64`
+### Makefile Targets
 
-### Makefile targets
+`make all` compiles the Rust kernel (from `kernel/`) and creates a bootable ISO.
 
-Running `make all` will compile the kernel (from the `kernel/` directory) and then generate a bootable ISO image.
+`make all-hdd` compiles the kernel and generates a raw image for USB or HDD.
 
-Running `make all-hdd` will compile the kernel and then generate a raw image suitable to be flashed onto a USB stick or hard drive/SSD.
+`make run` builds the ISO and runs it in QEMU (if installed).
 
-Running `make run` will build the kernel and a bootable ISO (equivalent to make all) and then run it using `qemu` (if installed).
-
-Running `make run-hdd` will build the kernel and a raw HDD image (equivalent to make all-hdd) and then run it using `qemu` (if installed).
-
+`make run-hdd` builds the HDD image and runs it in QEMU (if installed).
