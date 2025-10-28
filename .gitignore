@@ -2,9 +2,8 @@
 /ovmf
 *.iso
 *.hdd
-qemu.log
+*.cpio
 .vscode/
-qemu_err.log
+*.log
 
 initrd/
-initrd
